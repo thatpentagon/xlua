@@ -6,3 +6,8 @@ node_modules/**
 **/*.ts
 **/*.map
 .gitignore
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+yarn.lock
+*.vsix
