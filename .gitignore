@@ -4,6 +4,7 @@ Cargo.lock.orig
 # VSCode extension
 vscode/node_modules
 vscode/out
+vscode/bin
 vscode/*.vsix
 
 # Python

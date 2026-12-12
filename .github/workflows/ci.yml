@@ -86,3 +86,32 @@ jobs:
         run: make -C docs html
       - name: Build man pages
         run: make -C docs man
+
+  vscode:
+    name: Build VS Code extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install dependencies
+        working-directory: vscode
+        run: npm install
+
+      - name: Build extension (LSP + TypeScript)
+        working-directory: vscode
+        run: npm run build
+
+      - name: Package .vsix
+        working-directory: vscode
+        run: npx vsce package --out xlua.vsix
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xlua-vscode
+          path: vscode/xlua.vsix

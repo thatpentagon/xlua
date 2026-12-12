@@ -39,8 +39,8 @@
       "properties": {
         "xlua.serverPath": {
           "type": "string",
-          "default": "xlua-lsp",
-          "description": "Path to the xlua-lsp executable."
+          "default": "",
+          "description": "Path to the xlua-lsp executable. Leave empty to use the binary bundled with the extension."
         }
       }
     }
@@ -49,11 +49,16 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "lint": "eslint src --ext ts"
+    "lint": "eslint src --ext ts",
+    "build:lsp": "node ./scripts/build-lsp.js",
+    "build": "npm run build:lsp && npm run compile",
+    "package": "npm run build && vsce package",
+    "publish": "npm run build && vsce publish"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^2.22.0",
     "typescript": "^5.0.0"
   },
   "dependencies": {
