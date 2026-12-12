@@ -49,6 +49,29 @@ Functions
 
 Both brace blocks and indentation blocks are allowed.
 
+Ranges
+------
+
+Ranges use Rust-style syntax. ``a..b`` is exclusive and ``a..=b`` is
+inclusive:
+
+.. code-block:: python
+
+   for i in 0..10 { ... }      # 0, 1, ..., 9
+   for i in 0..=10 { ... }     # 0, 1, ..., 10
+
+A range used outside a loop becomes a table with ``start`` and ``stop``
+fields.
+
+String concatenation
+--------------------
+
+Concatenate strings with ``++`` (it compiles to Luau's ``..``):
+
+.. code-block:: python
+
+   let greeting = "Hello " ++ name
+
 Structs
 -------
 
@@ -79,6 +102,14 @@ Control flow
    }
 
    for i in range(1, 10) {      # numeric loop
+       print(i)
+   }
+
+   for i in 1..10 {             # range, exclusive
+       print(i)
+   }
+
+   for i in 1..=10 {            # range, inclusive
        print(i)
    }
 

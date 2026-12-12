@@ -30,7 +30,7 @@ struct Cli {
     inline: bool,
 
     /// Number of worker threads for parallel compilation.
-    #[arg(long, value_name = "N")]
+    #[arg(long, short = 'j', alias = "jobs", value_name = "N")]
     threads: Option<usize>,
 
     /// Output format for the generated code.

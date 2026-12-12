@@ -418,6 +418,11 @@ impl<'a> Lexer<'a> {
         let two = self.peek2();
 
         let kind = match (c, two) {
+            (b'+', Some(b'+')) => {
+                self.bump();
+                self.bump();
+                TokenKind::Concat
+            }
             (b'+', _) => {
                 self.bump();
                 TokenKind::Plus
@@ -531,9 +536,17 @@ impl<'a> Lexer<'a> {
                 TokenKind::Comma
             }
             (b'.', Some(b'.')) => {
-                self.bump();
-                self.bump();
-                TokenKind::Concat
+                // Distinguish `..=` (inclusive range) from `..` (exclusive).
+                if self.starts_with("..=") {
+                    self.bump();
+                    self.bump();
+                    self.bump();
+                    TokenKind::DotDotEq
+                } else {
+                    self.bump();
+                    self.bump();
+                    TokenKind::DotDot
+                }
             }
             (b'.', _) => {
                 self.bump();

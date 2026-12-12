@@ -427,6 +427,36 @@ impl Parser {
                 }
             }
         }
+
+        // `for i in a..b` / `for i in a..=b` -> numeric for.
+        if let Expr::Range {
+            start: s,
+            end: e,
+            inclusive,
+            ..
+        } = &iterable
+        {
+            // Exclusive ranges iterate to `end - 1`; inclusive ranges to `end`.
+            let end_expr = if *inclusive {
+                (**e).clone()
+            } else {
+                Expr::Binary {
+                    left: e.clone(),
+                    op: BinaryOp::Sub,
+                    right: Box::new(Expr::Number(1.0)),
+                    span: iterable.span(),
+                }
+            };
+            return Ok(Stmt::For {
+                var,
+                start: (**s).clone(),
+                end: end_expr,
+                step: None,
+                body,
+                span: start.span,
+            });
+        }
+
         Ok(Stmt::ForIn {
             vars: vec![var],
             iterable,
@@ -460,6 +490,28 @@ impl Parser {
         let mut left = self.parse_unary(allow_struct)?;
 
         loop {
+            // Ranges bind loosest (precedence 0): `a..b`, `a..=b`.
+            let range_inclusive = match self.peek() {
+                TokenKind::DotDot => Some(false),
+                TokenKind::DotDotEq => Some(true),
+                _ => None,
+            };
+            if let Some(inclusive) = range_inclusive {
+                if 0 < min_prec {
+                    break;
+                }
+                self.advance();
+                let right = self.parse_binary(1, allow_struct)?;
+                let span = self.tokens[self.pos.saturating_sub(1)].span;
+                left = Expr::Range {
+                    start: Box::new(left),
+                    end: Box::new(right),
+                    inclusive,
+                    span,
+                };
+                continue;
+            }
+
             let (op, prec) = match self.peek() {
                 TokenKind::Or => (BinaryOp::Or, 1),
                 TokenKind::And => (BinaryOp::And, 2),
@@ -742,7 +794,7 @@ mod tests {
 
     #[test]
     fn parses_function_with_indentation() {
-        let src = "func greet(name)\n    return \"hi \" .. name\n";
+        let src = "func greet(name)\n    return \"hi \" ++ name\n";
         let p = parse(src).unwrap();
         assert_eq!(p.functions.len(), 1);
     }

@@ -17,7 +17,7 @@ func main() {
     }
 
     for i in range(1, 3) {
-        print(hero.name .. " turn " .. i)
+        print(hero.name ++ " turn " ++ i)
     }
 
     rblx->part.Touched(func(hit) {

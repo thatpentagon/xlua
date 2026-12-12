@@ -72,7 +72,9 @@ pub enum TokenKind {
     Comma,
     Dot,
     Colon,
-    Concat,    // ..
+    Concat,    // ++
+    DotDot,    // ..  (range, exclusive)
+    DotDotEq,  // ..= (range, inclusive)
     Arrow,     // ->
     FatArrow,  // =>
     Rblx,      // rblx.
@@ -140,7 +142,9 @@ pub fn describe(kind: &TokenKind) -> String {
         TokenKind::Comma => "`,`".into(),
         TokenKind::Dot => "`.`".into(),
         TokenKind::Colon => "`:`".into(),
-        TokenKind::Concat => "`..`".into(),
+        TokenKind::Concat => "`++`".into(),
+        TokenKind::DotDot => "`..`".into(),
+        TokenKind::DotDotEq => "`..=`".into(),
         TokenKind::Arrow => "`->`".into(),
         TokenKind::FatArrow => "`=>`".into(),
         TokenKind::Rblx => "`rblx.`".into(),

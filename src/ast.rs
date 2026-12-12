@@ -187,6 +187,34 @@ pub enum Expr {
         path: String,
         span: Span,
     },
+    /// A range expression: `start..end` (exclusive) or `start..=end` (inclusive).
+    Range {
+        start: Box<Expr>,
+        end: Box<Expr>,
+        inclusive: bool,
+        span: Span,
+    },
+}
+
+impl Expr {
+    /// The source span of this expression.
+    pub fn span(&self) -> Span {
+        match self {
+            Expr::Number(_) | Expr::String(_) | Expr::Bool(_) | Expr::Nil | Expr::Ident(_) => {
+                Span::default()
+            }
+            Expr::Access { span, .. }
+            | Expr::Index { span, .. }
+            | Expr::Call { span, .. }
+            | Expr::Unary { span, .. }
+            | Expr::Binary { span, .. }
+            | Expr::Table { span, .. }
+            | Expr::Function { span, .. }
+            | Expr::Rblx { span, .. }
+            | Expr::RblxEvent { span, .. }
+            | Expr::Range { span, .. } => *span,
+        }
+    }
 }
 
 #[derive(Debug, Clone)]

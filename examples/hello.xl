@@ -1,6 +1,6 @@
 # A tiny Xlua program.
 func greet(name: string) -> string {
-    return "Hello " .. name
+    return "Hello " ++ name
 }
 
 let who = "Roblox"

@@ -49,7 +49,7 @@ Write a file `hello.xl`:
 
 ```python
 func greet(name: string) -> string {
-    return "Hello " .. name
+    return "Hello " ++ name
 }
 
 print(greet("Roblox"))
@@ -99,7 +99,11 @@ if p.hp > 0 && p.name != "" {              # ⚡ && / || / !
     print("ded 💀")
 }
 
-for i in range(1, 10) {            # 🔁 numeric loop
+for i in 1..10 {                # 🔁 range (exclusive)
+    print(i)
+}
+
+for i in 1..=10 {               # 🔁 range (inclusive)
     print(i)
 }
 ```

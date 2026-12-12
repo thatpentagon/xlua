@@ -20,7 +20,7 @@ A tiny example
 .. code-block:: python
 
    func greet(name: string) -> string {
-       return "Hello " .. name
+       return "Hello " ++ name
    }
 
    print(greet("Roblox"))

@@ -279,6 +279,20 @@ impl Codegen {
             }
             Expr::Rblx { path, .. } => path.clone(),
             Expr::RblxEvent { path, .. } => path.clone(),
+            Expr::Range {
+                start,
+                end,
+                inclusive,
+                ..
+            } => {
+                let s = self.expr(start);
+                let e = self.expr(end);
+                if *inclusive {
+                    format!("{{ start = {}, stop = {}, inclusive = true }}", s, e)
+                } else {
+                    format!("{{ start = {}, stop = {} }}", s, e)
+                }
+            }
         }
     }
 }
@@ -360,5 +374,29 @@ mod tests {
     fn transpiles_string() {
         let out = transpile("let s = \"hello\"\n").unwrap();
         assert!(out.contains("local s = \"hello\""));
+    }
+
+    #[test]
+    fn transpiles_exclusive_range() {
+        let out = transpile("for i in 1..5 {\n    print(i)\n}\n").unwrap();
+        assert!(out.contains("for i = 1, 5 - 1 do"));
+    }
+
+    #[test]
+    fn transpiles_inclusive_range() {
+        let out = transpile("for i in 1..=5 {\n    print(i)\n}\n").unwrap();
+        assert!(out.contains("for i = 1, 5 do"));
+    }
+
+    #[test]
+    fn transpiles_concat_via_double_plus() {
+        let out = transpile("let s = \"a\" ++ \"b\"\n").unwrap();
+        assert!(out.contains("local s = \"a\" .. \"b\""));
+    }
+
+    #[test]
+    fn transpiles_standalone_range() {
+        let out = transpile("let r = 0..10\n").unwrap();
+        assert!(out.contains("local r = { start = 0, stop = 10 }"));
     }
 }
