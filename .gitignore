@@ -20,3 +20,8 @@ docs/_build/
 .idea/
 *.swp
 .DS_Store
+
+# package manager lockfiles that can corrupt npm state
+pnpm-lock.yaml
+pnpm-workspace.yaml
+yarn.lock
