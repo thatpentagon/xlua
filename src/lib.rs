@@ -14,6 +14,7 @@ pub mod lexer;
 pub mod lsp;
 pub mod parser;
 pub mod roblox;
+pub mod roblox_api;
 pub mod token;
 
 pub use codegen::transpile;

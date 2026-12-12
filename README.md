@@ -243,8 +243,21 @@ Compilation is parallel by default using Rayon. Compiling a whole project
 xlua lsp          # or run the xlua-lsp binary directly
 ```
 
-The language server provides diagnostics, hover, and completion. The
-`vscode/` folder contains a full VS Code extension (syntax highlighting,
+The language server ships with:
+
+- 🌍 **Roblox API IntelliSense** — the full Roblox API (970 classes, 670
+  enums, 8,500+ members from the official API dump) is embedded. Get accurate
+  completions and hover docs for chains like
+  `rblx.game.Players.LocalPlayer.Character`, and `Instance.new("Part").`
+  resolves to `Part` members.
+- 🛠️ **Error handling** — syntax errors are reported as editor diagnostics
+  with source positions.
+- 📦 **Import helper** — `import ` suggests available modules, and
+  go-to-definition jumps to the imported file.
+- 📁 **Multi-file support** — open documents are indexed so symbols from other
+  files show up in completions and definitions.
+
+The `vscode/` folder contains a full VS Code extension (syntax highlighting,
 snippets, and LSP wiring).
 
 ---
