@@ -2,6 +2,7 @@
 
 use crate::ast::*;
 
+#[derive(Default)]
 pub struct Codegen {
     output: String,
     indent: usize,
@@ -9,10 +10,7 @@ pub struct Codegen {
 
 impl Codegen {
     pub fn new() -> Self {
-        Codegen {
-            output: String::new(),
-            indent: 0,
-        }
+        Codegen::default()
     }
 
     fn line(&mut self, text: &str) {
@@ -53,7 +51,11 @@ impl Codegen {
                 None => format!("{}: any", f.name),
             })
             .collect();
-        self.line(&format!("export type {} = {{ {} }}", s.name, fields.join(", ")));
+        self.line(&format!(
+            "export type {} = {{ {} }}",
+            s.name,
+            fields.join(", ")
+        ));
     }
 
     fn emit_function(&mut self, f: &FunctionDef, top_level: bool) {
@@ -89,10 +91,7 @@ impl Codegen {
     fn emit_stmt(&mut self, stmt: &Stmt) {
         match stmt {
             Stmt::Let {
-                name,
-                value,
-                ty,
-                ..
+                name, value, ty, ..
             } => {
                 let ty_part = match ty {
                     Some(t) => format!(": {}", t.to_luau()),
@@ -138,7 +137,9 @@ impl Codegen {
                 }
                 self.line("end");
             }
-            Stmt::While { condition, body, .. } => {
+            Stmt::While {
+                condition, body, ..
+            } => {
                 let cond = self.expr(condition);
                 self.line(&format!("while {} do", cond));
                 self.indent += 1;
@@ -248,10 +249,7 @@ impl Codegen {
                 }
             }
             Expr::Binary {
-                left,
-                op,
-                right,
-                ..
+                left, op, right, ..
             } => {
                 let l = self.expr(left);
                 let r = self.expr(right);
@@ -342,8 +340,7 @@ mod tests {
 
     #[test]
     fn transpiles_rblx_event() {
-        let out =
-            transpile("rblx->part.Touched(func(hit) {\n    print(hit)\n})\n").unwrap();
+        let out = transpile("rblx->part.Touched(func(hit) {\n    print(hit)\n})\n").unwrap();
         assert!(out.contains("part.Touched:Connect(function(hit)"));
     }
 

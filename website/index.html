@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xlua — Python-like, compiles to Roblox Luau</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <header class="hero">
+    <h1>✨ Xlua</h1>
+    <p class="tagline">A friendly, Python-like language that compiles to <strong>Roblox Luau</strong>.</p>
+    <nav>
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="try" class="panel">
+      <h2>Try it in your browser</h2>
+      <p>Type some Xlua and hit <em>Transpile</em>. The server runs the real compiler.</p>
+      <div class="editor-grid">
+        <div class="editor">
+          <label for="source">Xlua source</label>
+          <textarea
+            id="source"
+            name="source"
+            hx-post="/api/transpile"
+            hx-trigger="click from:#transpile"
+            hx-target="#output"
+            hx-swap="innerHTML"
+            hx-indicator="#spinner"
+            spellcheck="false"
+          >func greet(name: string) -> string {
+    return "Hello " .. name
+}
+
+let players = rblx.game.Players
+print(greet("Roblox"))</textarea>
+        </div>
+        <div class="editor">
+          <label for="output">Luau output</label>
+          <pre id="output" class="output"><code>// output appears here</code></pre>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="transpile" class="btn">Transpile</button>
+        <span id="spinner" class="htmx-indicator spinner"></span>
+      </div>
+    </section>
+
+    <section id="features" class="panel">
+      <h2>Why Xlua?</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>🐍 Familiar</h3>
+          <p>Python-like syntax, but with <code>&amp;&amp;</code>, <code>||</code> and <code>!</code> instead of <code>and</code>/<code>or</code>/<code>not</code>.</p>
+        </div>
+        <div class="card">
+          <h3>🧱 Structs</h3>
+          <p>Structs compile to native Luau type annotations.</p>
+        </div>
+        <div class="card">
+          <h3>🌍 Roblox-first</h3>
+          <p><code>rblx.game</code> for API, <code>rblx-&gt;event</code> for triggers.</p>
+        </div>
+        <div class="card">
+          <h3>🧵 Fast</h3>
+          <p>Multi-threaded compilation across all your cores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="panel">
+      <h2>Install</h2>
+      <pre class="install"><code>git clone https://github.com/yourname/xlua
+cd xlua &amp;&amp; cargo build --release
+cargo install --path .</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licensed · <a href="https://github.com/yourname/xlua">GitHub</a></p>
+  </footer>
+</body>
+</html>

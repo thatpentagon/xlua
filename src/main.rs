@@ -195,8 +195,12 @@ fn write_output(input: &Path, output: &str, out_dir: Option<&Path>, emit: Emit) 
 
     let out_path = match out_dir {
         Some(dir) => {
-            let rel = input.strip_prefix(".").unwrap_or(input);
-            let mut p = dir.join(rel);
+            let base = if input.is_absolute() {
+                PathBuf::from(input.file_name().unwrap_or_default())
+            } else {
+                input.to_path_buf()
+            };
+            let mut p = dir.join(base);
             p.set_extension(extension);
             p
         }

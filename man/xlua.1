@@ -1,0 +1,49 @@
+.TH XLUA 1 "December 2026" "xlua 0.1.0" "User Commands"
+.SH NAME
+xlua \- transpile the Xlua language into Roblox Luau
+.SH SYNOPSIS
+.B xlua
+[\fIOPTIONS\fR] \fIFILES...\fR
+.br
+.B xlua
+\fISUBCOMMAND\fR [\fIARGS\fR]
+.SH DESCRIPTION
+.B xlua
+is a transpiler that turns a friendly, Python-like language into real Luau
+code for Roblox Studio. It is written in Rust and compiles files in parallel.
+.SH OPTIONS
+.TP
+.BR \-o ", " \-\-out " \fIDIR\fR"
+Write output files into \fIDIR\fR, mirroring the input structure.
+.TP
+.BR \-\-inline
+Inline imported modules instead of emitting \fBrequire\fR calls.
+.TP
+.BR \-\-threads " \fIN\fR"
+Use \fIN\fR threads for compilation. Defaults to all available cores.
+.TP
+.BR \-\-emit " \fIFORMAT\fR"
+Output format: \fBluau\fR (default), \fBmodule\fR, or \fBscript\fR.
+.TP
+.BR \-\-check
+Parse files and report errors without writing anything.
+.SH SUBCOMMANDS
+.TP
+.BR init-project " [\fINAME\fR]"
+Print a Rojo \fIdefault.project.json\fR to stdout.
+.TP
+.BR project " \-\-project \fIPATH\fR"
+Compile every source directory declared in a Rojo project.
+.TP
+.BR lsp
+Start the Xlua language server over stdio.
+.SH EXAMPLES
+.nf
+xlua hello.xl
+xlua src/ --out build --inline
+xlua . --emit module --threads 4
+.fi
+.SH SEE ALSO
+.BR xlua-lsp (1)
+.SH BUGS
+Report issues at https://github.com/yourname/xlua/issues

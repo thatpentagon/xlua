@@ -99,12 +99,13 @@ impl<'a> Lexer<'a> {
         let c = match self.peek() {
             Some(c) => c,
             None => {
-                if let Some(tok) =
-                    self.flush_indentation(start, start_line, start_col)
-                {
+                if let Some(tok) = self.flush_indentation(start, start_line, start_col) {
                     return Ok(tok);
                 }
-                return Ok(Token::new(TokenKind::Eof, self.span_from(start, start_line, start_col)));
+                return Ok(Token::new(
+                    TokenKind::Eof,
+                    self.span_from(start, start_line, start_col),
+                ));
             }
         };
 
@@ -147,7 +148,7 @@ impl<'a> Lexer<'a> {
         }
 
         // Numbers.
-        if c.is_ascii_digit() || (c == b'.' && self.peek2().map_or(false, |d| d.is_ascii_digit())) {
+        if c.is_ascii_digit() || (c == b'.' && self.peek2().is_some_and(|d| d.is_ascii_digit())) {
             return self.lex_number(start, start_line, start_col);
         }
 
@@ -208,7 +209,8 @@ impl<'a> Lexer<'a> {
         }
 
         // Blank line or comment-only line: skip without emitting indentation.
-        if self.peek().map_or(true, |c| c == b'\n') || self.peek() == Some(b'#') {
+        // Blank line, comment-only line, or end of input.
+        if matches!(self.peek(), None | Some(b'\n') | Some(b'#')) {
             self.at_line_start = false;
             return Ok(None);
         }
@@ -249,7 +251,12 @@ impl<'a> Lexer<'a> {
     }
 
     /// Flush any remaining open indentation blocks at end of input.
-    fn flush_indentation(&mut self, start: usize, start_line: usize, start_col: usize) -> Option<Token> {
+    fn flush_indentation(
+        &mut self,
+        start: usize,
+        start_line: usize,
+        start_col: usize,
+    ) -> Option<Token> {
         if self.brace_depth > 0 {
             return None;
         }
@@ -395,7 +402,10 @@ impl<'a> Lexer<'a> {
             "continue" => TokenKind::Continue,
             _ => TokenKind::Ident(text.to_string()),
         };
-        Ok(Token::new(kind, self.span_from(start, start_line, start_col)))
+        Ok(Token::new(
+            kind,
+            self.span_from(start, start_line, start_col),
+        ))
     }
 
     fn lex_symbol(

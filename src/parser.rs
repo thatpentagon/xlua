@@ -63,7 +63,11 @@ impl Parser {
         if self.at(kind) {
             Ok(self.advance())
         } else {
-            Err(self.error_here(format!("expected {} but found {}", describe(kind), describe(self.peek()))))
+            Err(self.error_here(format!(
+                "expected {} but found {}",
+                describe(kind),
+                describe(self.peek())
+            )))
         }
     }
 
@@ -224,7 +228,9 @@ impl Parser {
         })
     }
 
-    fn parse_params_and_return(&mut self) -> Result<(Vec<Parameter>, Option<TypeExpr>), ParseError> {
+    fn parse_params_and_return(
+        &mut self,
+    ) -> Result<(Vec<Parameter>, Option<TypeExpr>), ParseError> {
         self.expect(&TokenKind::LParen)?;
         let mut params = Vec::new();
         while !self.at(&TokenKind::RParen) && !self.at(&TokenKind::Eof) {

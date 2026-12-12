@@ -1,0 +1,62 @@
+{
+  "name": "xlua",
+  "displayName": "Xlua",
+  "description": "Language support for Xlua, a Python-like language that compiles to Roblox Luau.",
+  "version": "0.1.0",
+  "publisher": "xlua",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Programming Languages"],
+  "keywords": ["xlua", "luau", "roblox", "transpiler"],
+  "activationEvents": ["onLanguage:xlua"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "xlua",
+        "aliases": ["Xlua", "xlua"],
+        "extensions": [".xl", ".xlua"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "xlua",
+        "scopeName": "source.xlua",
+        "path": "./syntaxes/xlua.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "xlua",
+        "path": "./snippets/xlua.json"
+      }
+    ],
+    "configuration": {
+      "title": "Xlua",
+      "properties": {
+        "xlua.serverPath": {
+          "type": "string",
+          "default": "xlua-lsp",
+          "description": "Path to the xlua-lsp executable."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.0"
+  }
+}

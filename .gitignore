@@ -1,1 +1,21 @@
 /target
+Cargo.lock.orig
+
+# VSCode extension
+vscode/node_modules
+vscode/out
+vscode/*.vsix
+
+# Python
+__pycache__/
+*.pyc
+website/.venv
+
+# Sphinx docs
+docs/_build/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store

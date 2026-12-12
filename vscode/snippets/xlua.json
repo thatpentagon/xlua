@@ -1,0 +1,62 @@
+{
+  "function": {
+    "prefix": "func",
+    "body": ["func ${1:name}(${2:params}) {", "\t$0", "}"],
+    "description": "Define a function"
+  },
+  "typed function": {
+    "prefix": "func",
+    "body": ["func ${1:name}(${2:params}) -> ${3:type} {", "\t$0", "}"],
+    "description": "Define a typed function"
+  },
+  "struct": {
+    "prefix": "struct",
+    "body": ["struct ${1:Name} {", "\t${2:field}: ${3:type}", "}"],
+    "description": "Define a struct"
+  },
+  "import": {
+    "prefix": "import",
+    "body": ["import ${1:module}"],
+    "description": "Import a module"
+  },
+  "let": {
+    "prefix": "let",
+    "body": ["let ${1:name} = ${2:value}"],
+    "description": "Declare a variable"
+  },
+  "if": {
+    "prefix": "if",
+    "body": ["if ${1:condition} {", "\t$0", "}"],
+    "description": "If statement"
+  },
+  "if else": {
+    "prefix": "ife",
+    "body": ["if ${1:condition} {", "\t$0", "} else {", "\t", "}"],
+    "description": "If/else statement"
+  },
+  "for range": {
+    "prefix": "forr",
+    "body": ["for ${1:i} in range(${2:start}, ${3:end}) {", "\t$0", "}"],
+    "description": "Numeric for loop"
+  },
+  "for in": {
+    "prefix": "for",
+    "body": ["for ${1:item} in ${2:iterable} {", "\t$0", "}"],
+    "description": "Generic for loop"
+  },
+  "while": {
+    "prefix": "while",
+    "body": ["while ${1:condition} {", "\t$0", "}"],
+    "description": "While loop"
+  },
+  "roblox api": {
+    "prefix": "rblx",
+    "body": ["rblx.${1:API}"],
+    "description": "Roblox API call"
+  },
+  "roblox event": {
+    "prefix": "rblx->",
+    "body": ["rblx->${1:event}(${2:callback})"],
+    "description": "Roblox event trigger"
+  }
+}

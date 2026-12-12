@@ -53,16 +53,16 @@ pub enum TokenKind {
     Slash,
     Percent,
     Caret,
-    Eq,       // =
-    EqEq,     // ==
-    NotEq,    // !=
-    Lt,       // <
-    LtEq,     // <=
-    Gt,       // >
-    GtEq,     // >=
-    And,      // &&
-    Or,       // ||
-    Not,      // !
+    Eq,    // =
+    EqEq,  // ==
+    NotEq, // !=
+    Lt,    // <
+    LtEq,  // <=
+    Gt,    // >
+    GtEq,  // >=
+    And,   // &&
+    Or,    // ||
+    Not,   // !
     LParen,
     RParen,
     LBrace,
@@ -72,11 +72,11 @@ pub enum TokenKind {
     Comma,
     Dot,
     Colon,
-    Concat,     // ..
-    Arrow,      // ->
-    FatArrow,   // =>
-    Rblx,       // rblx.
-    RblxArrow,  // rblx->
+    Concat,    // ..
+    Arrow,     // ->
+    FatArrow,  // =>
+    Rblx,      // rblx.
+    RblxArrow, // rblx->
     Newline,
     Eof,
 }

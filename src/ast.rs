@@ -3,7 +3,7 @@
 use crate::token::Span;
 
 /// A whole source file.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct Program {
     pub imports: Vec<Import>,
     pub structs: Vec<StructDef>,
@@ -13,12 +13,7 @@ pub struct Program {
 
 impl Program {
     pub fn new() -> Self {
-        Program {
-            imports: Vec::new(),
-            structs: Vec::new(),
-            functions: Vec::new(),
-            statements: Vec::new(),
-        }
+        Program::default()
     }
 }
 

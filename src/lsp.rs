@@ -64,7 +64,8 @@ impl LanguageServer for Backend {
                 .lock()
                 .unwrap()
                 .insert(params.text_document.uri.clone(), text.clone());
-            self.publish_diagnostics(params.text_document.uri, &text).await;
+            self.publish_diagnostics(params.text_document.uri, &text)
+                .await;
         }
     }
 

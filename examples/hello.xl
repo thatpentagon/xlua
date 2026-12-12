@@ -1,0 +1,7 @@
+# A tiny Xlua program.
+func greet(name: string) -> string {
+    return "Hello " .. name
+}
+
+let who = "Roblox"
+print(greet(who))

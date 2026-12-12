@@ -49,7 +49,9 @@ impl std::fmt::Display for CompileError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             CompileError::Io(e) => write!(f, "io error: {e}"),
-            CompileError::Parse(e) => write!(f, "parse error at line {}: {}", e.span.line, e.message),
+            CompileError::Parse(e) => {
+                write!(f, "parse error at line {}: {}", e.span.line, e.message)
+            }
             CompileError::MissingImport { name } => write!(f, "could not resolve import `{name}`"),
         }
     }
@@ -69,7 +71,10 @@ pub fn compile_source(src: &str, options: &CompileOptions) -> Result<String, Com
             preamble.push_str(&imported);
             preamble.push('\n');
         } else {
-            preamble.push_str(&format!("local {} = require(\"{}\")\n", import.name, import.name));
+            preamble.push_str(&format!(
+                "local {} = require(\"{}\")\n",
+                import.name, import.name
+            ));
         }
     }
 
